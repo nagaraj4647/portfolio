@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { TypeAnimation } from 'react-type-animation';
@@ -28,6 +29,7 @@ const chipPositions = [
 
 export default function Hero() {
   const navigate = useNavigate();
+  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
 
   return (
     <>
@@ -286,26 +288,29 @@ export default function Hero() {
                 border: '1px solid rgba(255,255,255,0.07)',
                 boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.1)',
               }}>
-                <video
-                  ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-                  poster="/avatar-hero-poster.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  disablePictureInPicture
-                  aria-label="Nagarajan M - Full Stack Developer"
-                  style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '1080 / 1122', objectFit: 'cover', backgroundColor: '#fff' }}
-                >
-                  <source src="/avatar-hero-loop.webm" type="video/webm" />
-                  <source src="/avatar-hero-loop.mp4" type="video/mp4" />
+                {heroVideoFailed ? (
                   <img
                     src="/avatar.jpg"
                     alt="Nagarajan M - Full Stack Developer"
                     style={{ width: '100%', height: 'auto', display: 'block' }}
                   />
-                </video>
+                ) : (
+                  <video
+                    ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
+                    poster="/avatar-hero-poster.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    disablePictureInPicture
+                    aria-label="Nagarajan M - Full Stack Developer"
+                    onError={() => setHeroVideoFailed(true)}
+                    style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '720 / 748', objectFit: 'cover', backgroundColor: '#fff' }}
+                  >
+                    <source src="/avatar-hero-loop.mp4" type="video/mp4" />
+                  </video>
+                )}
                 <div style={{
                   position: 'absolute', bottom: 0, left: 0, right: 0, height: '50%',
                   background: 'linear-gradient(transparent, rgba(3,3,8,0.9))',
