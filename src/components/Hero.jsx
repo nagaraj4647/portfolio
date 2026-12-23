@@ -297,7 +297,7 @@ export default function Hero() {
                 ) : (
                   <video
                     ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-                    poster="/avatar-hero-poster.jpg"
+                    poster="/avatar-hero-poster-720.jpg"
                     autoPlay
                     muted
                     loop
@@ -308,7 +308,7 @@ export default function Hero() {
                     onError={() => setHeroVideoFailed(true)}
                     style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '720 / 748', objectFit: 'cover', backgroundColor: '#fff' }}
                   >
-                    <source src="/avatar-hero-loop.mp4" type="video/mp4" />
+                    <source src="/avatar-hero-720.mp4" type="video/mp4" />
                   </video>
                 )}
                 <div style={{
