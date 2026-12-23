@@ -275,7 +275,7 @@ export default function Hero() {
             {/* Avatar + floating chips */}
             <motion.div
               animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
               style={{ position: 'relative', width: '100%', maxWidth: '460px', zIndex: 1 }}
             >
               {/* Avatar image */}
@@ -286,11 +286,26 @@ export default function Hero() {
                 border: '1px solid rgba(255,255,255,0.07)',
                 boxShadow: '0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.1)',
               }}>
-                <img
-                  src="/avatar.jpg"
-                  alt="Nagarajan M - Full Stack Developer"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
+                <video
+                  ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
+                  poster="/avatar-hero-poster.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  disablePictureInPicture
+                  aria-label="Nagarajan M - Full Stack Developer"
+                  style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '1080 / 1122', objectFit: 'cover', backgroundColor: '#fff' }}
+                >
+                  <source src="/avatar-hero-loop.webm" type="video/webm" />
+                  <source src="/avatar-hero-loop.mp4" type="video/mp4" />
+                  <img
+                    src="/avatar.jpg"
+                    alt="Nagarajan M - Full Stack Developer"
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                  />
+                </video>
                 <div style={{
                   position: 'absolute', bottom: 0, left: 0, right: 0, height: '50%',
                   background: 'linear-gradient(transparent, rgba(3,3,8,0.9))',
