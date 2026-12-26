@@ -4,8 +4,9 @@ const SEEN_KEY = 'mj-intro-2026';
 const HOLD_MS = 1320;
 
 /**
- * Short brand intro: his existing mj devx mark (public/favicon.svg) assembling
- * on black with a metallic sheen sweeping across it.
+ * Short brand intro: his "mj devx" wordmark - the same lockup, font and brand
+ * gradient the site's own navbar uses - assembling on black with a metallic
+ * sheen sweeping across the letters.
  * Shows once per session, never blocks the page underneath, and any tap,
  * click or key closes it immediately.
  */
@@ -52,8 +53,8 @@ export default function LoadingScreen() {
     >
       <div className="intro-glow" aria-hidden="true" />
       <div className="intro-mark" aria-hidden="true">
-        <img className="intro-logo" src="/favicon.svg" alt="" width="48" height="46" />
-        <span className="intro-sheen" />
+        <span className="intro-word">mj devx</span>
+        <span className="intro-word intro-word-sheen">mj devx</span>
       </div>
       <button
         type="button"
