@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const SEEN_KEY = 'mj-intro-2026';
-const HOLD_MS = 1150;
+const HOLD_MS = 1320;
 
 /**
- * Short metallic wordmark intro.
+ * Short brand intro: his existing mj devx mark (public/favicon.svg) assembling
+ * on black with a metallic sheen sweeping across it.
  * Shows once per session, never blocks the page underneath, and any tap,
  * click or key closes it immediately.
  */
@@ -50,7 +51,10 @@ export default function LoadingScreen() {
       role="presentation"
     >
       <div className="intro-glow" aria-hidden="true" />
-      <div className="intro-word" aria-hidden="true">mj devx</div>
+      <div className="intro-mark" aria-hidden="true">
+        <img className="intro-logo" src="/favicon.svg" alt="" width="48" height="46" />
+        <span className="intro-sheen" />
+      </div>
       <button
         type="button"
         className="intro-skip"
