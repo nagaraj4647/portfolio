@@ -1036,20 +1036,35 @@ body { background: var(--bg-primary); }
   inset: 0;
   background: radial-gradient(ellipse 58% 42% at 50% 50%, rgba(255, 255, 255, 0.075), transparent 72%);
 }
-.intro-word {
+.intro-mark {
   position: relative;
-  font-family: 'Inter', sans-serif;
-  font-weight: 900;
-  font-size: clamp(2.3rem, 9.6vw, 6.2rem);
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  background: var(--silver);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.22)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.9));
-  animation: introWord 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  width: clamp(104px, 15vw, 168px);
+  aspect-ratio: 48 / 46;
+  animation: introMark 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.intro-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 34px rgba(134, 59, 255, 0.35));
+}
+.intro-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, 0.92) 50%, transparent 66%);
+  background-size: 260% 100%;
+  -webkit-mask: url(/favicon.svg) center / 100% 100% no-repeat;
+  mask: url(/favicon.svg) center / 100% 100% no-repeat;
+  animation: introSheen 1.05s ease-in-out 0.18s both;
+  pointer-events: none;
+}
+@keyframes introMark {
+  from { opacity: 0; transform: translateY(10px) scale(0.86); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes introSheen {
+  from { background-position: 185% 0; }
+  to { background-position: -85% 0; }
 }
 .intro-skip {
   position: absolute;
@@ -1068,10 +1083,7 @@ body { background: var(--bg-primary); }
 .intro-skip:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.5); }
 @keyframes introFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes introFadeOut { to { opacity: 0; } }
-@keyframes introWord {
-  from { opacity: 0; transform: translateY(16px) scale(1.05); filter: blur(12px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
+
 
 .page-enter { animation: pageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; width: 100%; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1106,6 +1118,6 @@ body { background: var(--bg-primary); }
   .site-brand-sub { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .intro-word, .gradient-text-animated { animation: none !important; }
+  .page-enter, .intro-mark, .intro-sheen, .gradient-text-animated { animation: none !important; }
   .ds-portrait-img { opacity: 1 !important; transition: none; }
 }
