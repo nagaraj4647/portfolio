@@ -1,138 +1,107 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, FileDown } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
-import GooeyNav from './GooeyNav';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-export default function Navbar({ activeSection, navLinks }) {
+const PRIMARY = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Skills', href: '/skills' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const MENU = [
+  ...PRIMARY.slice(0, 3),
+  { label: 'Tech Stack', href: '/techstack' },
+  ...PRIMARY.slice(3),
+];
+
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
+  }, [open]);
 
-  const handleNavClick = (e, href) => {
+  useEffect(() => { setOpen(false); }, [location.pathname]);
+
+  const go = (e, href) => {
     e.preventDefault();
-    setMobileOpen(false);
+    setOpen(false);
     navigate(href);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000,
-          padding: '0 24px',
-          height: '72px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: scrolled ? 'rgba(3, 3, 8, 0.85)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
-          transition: 'all 0.3s ease',
-        }}
-      >
-        <div style={{
-          maxWidth: '1200px',
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            style={{
-              fontFamily: "'Outfit', 'Inter', sans-serif",
-              fontSize: '1.6rem',
-              fontWeight: 900,
-              background: 'linear-gradient(135deg, #6366f1, #a855f7, #ec4899)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              textDecoration: 'none',
-              letterSpacing: '-0.04em',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            <span>mj</span>
-            <motion.span
-              initial={{ opacity: 0, x: -10, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-              transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
-              style={{ display: 'inline-block', marginLeft: '2px' }}
-            >
-              devx
-            </motion.span>
-          </a>
+      <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="site-nav-inner">
+          <Link to="/" className="site-brand" onClick={(e) => go(e, '/')}>
+            <span className="site-brand-mark">Nagarajan M</span>
+            <span className="site-brand-sub">mj devx</span>
+          </Link>
 
-          {/* Desktop Nav Links — GooeyNav */}
-          <div
-            className="nav-desktop"
-            style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
-          >
-            <GooeyNav
-              items={navLinks.map((link) => ({
-                label: link.label,
-                href: link.href,
-                onClick: (e) => handleNavClick(e, link.href),
-              }))}
-              initialActiveIndex={navLinks.findIndex(
-                (l) => (l.href === '/' ? 'home' : l.href.slice(1)) === activeSection
-              ) === -1 ? 0 : navLinks.findIndex((l) => (l.href === '/' ? 'home' : l.href.slice(1)) === activeSection)}
-              particleCount={15}
-              particleDistances={[90, 10]}
-              particleR={100}
-              animationTime={600}
-              timeVariance={300}
-              colors={[1, 2, 3, 1, 2, 3, 1, 4]}
-            />
-            <a
-              href="/Nagarajan_M_Resume.pdf"
-              download="Nagarajan_M_Resume.pdf"
-              className="btn-primary"
-              style={{
-                marginLeft: '8px',
-                padding: '8px 20px',
-                fontSize: '0.85rem',
-                flexShrink: 0,
-              }}
-            >
-              <FileDown size={16} />
-              Resume
-            </a>
-          </div>
+          <nav className="site-nav-links" aria-label="Primary">
+            {PRIMARY.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={(e) => go(e, link.href)}
+                className={`site-nav-link${location.pathname === link.href ? ' is-active' : ''}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
+          <button
+            type="button"
+            className="site-nav-burger"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span /><span />
+          </button>
         </div>
-      </motion.nav>
+      </header>
 
-      <style>{`
-        @media (max-width: 768px) {
-          .nav-desktop { display: none !important; }
-          .nav-mobile-toggle { display: none !important; }
-        }
-      `}</style>
+      {open && (
+        <div className="site-menu" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="site-menu-top">
+            <span className="site-brand-mark">Nagarajan M</span>
+            <button type="button" className="site-menu-close" aria-label="Close menu" onClick={() => setOpen(false)}>
+              Close
+            </button>
+          </div>
+          {MENU.map((link, i) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={(e) => go(e, link.href)}
+              className="site-menu-link"
+            >
+              <span className="site-menu-num">{String(i + 1).padStart(2, '0')}</span>
+              {link.label}
+            </Link>
+          ))}
+          <div className="site-menu-foot">
+            <a href="https://github.com/nagaraj4647" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/mj.devx/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="mailto:nagaraj1212005@gmail.com">Email</a>
+          </div>
+        </div>
+      )}
     </>
   );
 }
